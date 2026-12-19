@@ -13,9 +13,11 @@ services:
         value: production
       - key: FRONTEND_URL
         sync: false
-      - key: DATABASE_URL
+      - key: RESEND_API_KEY
         sync: false
-      - key: ADMIN_HASH
+      - key: RECEIVER_EMAIL
+        sync: false
+      - key: CONTACT_FROM
         sync: false
       - key: PROXY_SECRET
         sync: false

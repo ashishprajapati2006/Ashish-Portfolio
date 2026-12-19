@@ -14,7 +14,7 @@
     "lint": "eslint src",
     "password": "node scripts/password.mjs",
     "migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/migrate.mjs",
-    "test": "node --experimental-strip-types --test tests/contact.mjs",
+    "test": "node --experimental-strip-types --test tests/contact.mjs tests/email.mjs",
     "format": "prettier --write src"
   },
   "dependencies": {

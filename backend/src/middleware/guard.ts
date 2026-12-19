@@ -1,8 +1,9 @@
 import type { Request } from "express";
-import { clientId } from "../config.ts";
+import { clientId, persistent } from "../config.ts";
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { query } from "../database/store.ts";
 const hash = (x: string) => createHash("sha256").update(x).digest("hex");
+const limits = new Map<string, { until: number; hits: number }>();
 export async function limited(
   r: Request,
   kind: string,
@@ -14,6 +15,16 @@ export async function limited(
     window = minutes * 60000,
     until = (Math.floor(now / window) + 1) * window,
     key = hash(kind + until + (ip || "local"));
+  if (!persistent) {
+    const previous = limits.get(key);
+    if (previous) return ++previous.hits > max;
+    if (limits.size >= 5000) {
+      for (const [id, item] of limits) if (item.until <= now) limits.delete(id);
+      if (limits.size >= 5000) return true;
+    }
+    limits.set(key, { until, hits: 1 });
+    return false;
+  }
   await query("DELETE FROM ap_limits WHERE until_ms <= $1", [now]);
   const [row] = await query(
     "INSERT INTO ap_limits VALUES ($1,$2,1) ON CONFLICT(id) DO UPDATE SET hits=ap_limits.hits+1 RETURNING hits",

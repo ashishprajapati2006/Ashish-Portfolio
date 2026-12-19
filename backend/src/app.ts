@@ -1,5 +1,5 @@
 import express, { type ErrorRequestHandler } from "express";
-import { guard } from "./config.ts";
+import { guard, persistent } from "./config.ts";
 import { query, readSite } from "./database/store.ts";
 import { limited } from "./middleware/guard.ts";
 import { admin } from "./routes/admin.ts";
@@ -13,7 +13,7 @@ app.use((_r, res, next) => {
   next();
 });
 app.get("/api/health", async (_r, res) => {
-  await query("SELECT version FROM ap_site WHERE id=1");
+  if (persistent) await query("SELECT version FROM ap_site WHERE id=1");
   res.json({ ok: true });
 });
 app.use("/api", guard);
@@ -25,6 +25,7 @@ app.get("/api/achievements", async (_r, res) =>
   res.json((await readSite()).site.achievements),
 );
 app.get("/api/media/:id", async (r, res) => {
+  if (!persistent) return res.sendStatus(404);
   const [row] = await query<{ mime: string; bytes: Uint8Array }>(
     "SELECT mime,bytes FROM ap_media WHERE id=$1",
     [r.params.id],
@@ -45,7 +46,11 @@ app.post(
   "/api/views",
   express.text({ limit: 300, inflate: false }),
   async (r, res) => {
-    if (typeof r.body === "string" && !(await limited(r, "views", 120, 1))) {
+    if (
+      persistent &&
+      typeof r.body === "string" &&
+      !(await limited(r, "views", 120, 1))
+    ) {
       const { site } = await readSite();
       const visible = site.sections
         .filter((s) => s.visible)
@@ -65,18 +70,22 @@ app.post(
     res.sendStatus(204);
   },
 );
-app.use("/api/admin", admin);
+app.use(
+  "/api/admin",
+  persistent
+    ? admin
+    : (_req, res) =>
+        res
+          .status(503)
+          .json({ error: "Editor unavailable in email-only mode." }),
+);
 app.use((_r, res) => res.status(404).json({ error: "Unknown endpoint." }));
 const errors: ErrorRequestHandler = (err, _r, res, _next) => {
   void _next;
   const status = [400, 413, 415].includes(err?.status) ? err.status : 503;
-  res
-    .status(status)
-    .json({
-      error:
-        status === 503
-          ? "Service temporarily unavailable."
-          : "Invalid request.",
-    });
+  res.status(status).json({
+    error:
+      status === 503 ? "Service temporarily unavailable." : "Invalid request.",
+  });
 };
 app.use(errors);

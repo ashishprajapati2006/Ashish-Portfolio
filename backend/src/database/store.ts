@@ -1,5 +1,6 @@
-import { Pool } from "pg";
-import { DatabaseSync } from "node:sqlite";
+import type { Pool } from "pg";
+import { persistent } from "../config.ts";
+import type { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import defaults from "./defaults.json" with { type: "json" };
 import { dirname } from "node:path";
@@ -18,6 +19,7 @@ export async function query<T = Record<string, string>>(
   args: (string | number | Buffer)[] = [],
 ): Promise<T[]> {
   if (process.env.DATABASE_URL) {
+    const { Pool } = await import("pg");
     state.apPool ??= new Pool({
       connectionString: process.env.DATABASE_URL,
       max: 3,
@@ -25,7 +27,8 @@ export async function query<T = Record<string, string>>(
     });
     return (await state.apPool.query(sql, args)).rows;
   }
-  if (process.env.NODE_ENV === "production") throw Error("Set DATABASE_URL");
+  if (!persistent) throw Error("Storage disabled");
+  const { DatabaseSync } = await import("node:sqlite");
   if (!state.apLocal) {
     const path = process.env.SQLITE_PATH || ".local/site.sqlite";
     fs.mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
@@ -39,6 +42,7 @@ export async function query<T = Record<string, string>>(
   return state.apLocal.prepare(sql.replace(/\$\d+/g, "?")).all(...args) as T[];
 }
 export async function readSite(): Promise<{ site: Site; version: number }> {
+  if (!persistent) return { site: initial, version: 0 };
   const [row] = await query("SELECT * FROM ap_site WHERE id=1");
   return row
     ? { site: JSON.parse(row.body), version: Number(row.version) }

@@ -41,7 +41,7 @@ function ContactSuccess({
       <div className="thanksText">
         <h2>Thanks for connecting, {name}! 💜</h2>
         <p>
-          Your message has been received successfully.
+          Your message has been submitted successfully.
           <br />I appreciate you reaching out and will get back to you as soon
           as possible.
         </p>
@@ -124,7 +124,8 @@ export default function ContactForm({
         body: JSON.stringify(data),
       });
       const result = await response.json();
-      if (!response.ok || result.stored !== true) throw Error();
+      if (!response.ok || (result.stored !== true && result.sent !== true))
+        throw Error();
       done(String(data.name).trim().split(/\s+/)[0]);
       onSuccess(true);
       void playSound("success");

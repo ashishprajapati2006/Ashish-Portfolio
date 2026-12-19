@@ -1,5 +1,7 @@
 # Local setup
 
+**Email-only deployment** — Leave DATABASE_URL unset. The API serves bundled content and uses Resend for contact requests. Success requires a provider ID and returns HTTP 202 with sent set to true. Rate limits reset on restart. The editor, inbox, media uploads and traffic history require optional storage. All database-specific instructions below apply only to the optional storage mode.
+
 Use Node.js 24 LTS and npm. The minimum version in the manifests is 22.14. Run commands in the folder containing both apps. Each app has its own lockfile and can also be installed with `npm ci` in its directory.
 
 ```sh
@@ -26,7 +28,7 @@ Open [the portfolio](http://localhost:3000), [the editor](http://localhost:3000/
 
 ## Storage and migration
 
-- Local SQLite initializes all six tables automatically using [001.sql](../backend/migrations/001.sql). New checkouts use `backend/.local/site.sqlite`. In the original upgraded workspace, the ignored `backend/.env.local` points to the existing database at `../.local/site.sqlite` so messages, uploads and saves stay in place. Paths are relative to the backend directory.
+- With USE_SQLITE=1, local SQLite initializes all six tables automatically using [001.sql](../backend/migrations/001.sql). New checkouts use `backend/.local/site.sqlite`. In the original upgraded workspace, the ignored `backend/.env.local` points to the existing database at `../.local/site.sqlite` so messages, uploads and saves stay in place. Paths are relative to the backend directory.
 - To use PostgreSQL locally, provision a private database, set `DATABASE_URL` in `backend/.env` and run `npm --prefix backend run migrate`. This applies the existing create-if-absent schema. Restart the service. Local SQLite data stays in SQLite. This command does not transfer rows between databases.
 - Existing PostgreSQL installations can keep their database and schema. Back up first, check the role search path, apply the migration once and use a restricted runtime role. The runtime needs schema usage and SELECT, INSERT, UPDATE and DELETE only on the six `ap_` tables. Keep these tables outside public REST schemas.
 - Content changes made in the editor take priority over bundled defaults. Uploaded images are re-encoded and stored in the database. Only upload public material. Deleting an editor reference does not delete the underlying public URL. Use trusted documents. The file checks are not a malware scan.

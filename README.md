@@ -2,6 +2,8 @@
 
 # Ashish Prajapati · Interactive portfolio
 
+**Email-only deployment** — Leave DATABASE_URL unset. The API serves bundled content and uses Resend for contact requests. Success requires a provider ID and returns HTTP 202 with sent set to true. Rate limits reset on restart. The editor, inbox, media uploads and traffic history require optional storage. All database-specific instructions below apply only to the optional storage mode.
+
 A space-themed portfolio for data analytics, artificial intelligence and machine learning. Explore ten project case studies, rotate the technology constellation, preview original credentials and ask Ashish’s local assistant about his work.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-111425?logo=nextdotjs)
@@ -59,7 +61,7 @@ npm run setup
 npm --prefix backend run password
 ```
 
-Copy [frontend/.env.example](frontend/.env.example) to `frontend/.env.local` and [backend/.env.example](backend/.env.example) to `backend/.env` if those files do not exist. Save only the generated admin hash in the backend file. For development, an empty DATABASE_URL initializes a local SQLite inbox.
+Copy [frontend/.env.example](frontend/.env.example) to `frontend/.env.local` and [backend/.env.example](backend/.env.example) to `backend/.env` if those files do not exist. Save only the generated admin hash in the backend file. For development, an empty DATABASE_URL enables email-only mode.
 
 ```sh
 npm run dev
@@ -81,7 +83,7 @@ Open [localhost:3000](http://localhost:3000). The API listens on loopback port 5
 
 Use the [installation guide](docs/INSTALLATION.md) for environment setup, PostgreSQL migration, browser tests and troubleshooting. The [API guide](docs/API.md) covers public requests and protected editor routes. The [architecture notes](docs/ARCHITECTURE.md) describe the origin fix, interaction system and changes.
 
-Follow the [GitHub, Render and Vercel instructions](docs/DEPLOYMENT.md) to push the source yourself, provision persistent PostgreSQL and connect the two services with the same server-only proxy key. Use `frontend` as the Vercel root and the [Render Blueprint](render.yaml) for `backend`. Check the [verification report](docs/TESTING.md) before publishing.
+Follow the [GitHub, Render and Vercel instructions](docs/DEPLOYMENT.md) to push the source yourself, connect the two services with the same server-only proxy key. Use `frontend` as the Vercel root and the [Render Blueprint](render.yaml) for `backend`. Check the [verification report](docs/TESTING.md) before publishing.
 
 ## Contact and credits
 

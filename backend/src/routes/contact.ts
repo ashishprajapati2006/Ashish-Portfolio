@@ -1,3 +1,4 @@
+import { persistent } from "../config.ts";
 import type { Request, Response } from "express";
 import { createHash } from "node:crypto";
 import { query } from "../database/store.ts";
@@ -22,11 +23,14 @@ export async function submit(r: Request, res: Response) {
   const id = createHash("sha256")
     .update(windowId + JSON.stringify(m))
     .digest("hex");
-  const created = await query(
-    "INSERT INTO ap_messages VALUES($1,$2,$3,$4) ON CONFLICT(id) DO NOTHING RETURNING id",
-    [id, new Date().toISOString(), JSON.stringify(m), "Inbox only"],
-  );
-  if (!created.length) return res.json({ stored: true });
+  if (persistent) {
+    const created = await query(
+      "INSERT INTO ap_messages VALUES($1,$2,$3,$4) ON CONFLICT(id) DO NOTHING RETURNING id",
+      [id, new Date().toISOString(), JSON.stringify(m), "Inbox only"],
+    );
+    if (!created.length) return res.json({ stored: true });
+  } else if (!key || !to)
+    return res.status(503).json({ error: "Email unavailable." });
   if (key && to) {
     let accepted = false;
     try {
@@ -58,6 +62,10 @@ export async function submit(r: Request, res: Response) {
     } catch {
       // Keep provider errors and request details out of public responses.
     }
+    if (!persistent)
+      return accepted
+        ? res.status(202).json({ sent: true })
+        : res.status(503).json({ error: "Email unavailable." });
     await query("UPDATE ap_messages SET delivery=$1 WHERE id=$2", [
       accepted ? "Accepted by Resend" : "Notification failed",
       id,

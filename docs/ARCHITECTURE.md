@@ -1,5 +1,7 @@
 # Architecture and changes
 
+**Email-only deployment** — Leave DATABASE_URL unset. The API serves bundled content and uses Resend for contact requests. Success requires a provider ID and returns HTTP 202 with sent set to true. Rate limits reset on restart. The editor, inbox, media uploads and traffic history require optional storage. All database-specific instructions below apply only to the optional storage mode.
+
 The public site and editor remain in the Next.js App Router. The only API handler in Next.js is a narrow proxy. Express owns contact delivery, authentication, admin authorization, validation, site versions, media and analytics. The apps install independently.
 
 ## Request path

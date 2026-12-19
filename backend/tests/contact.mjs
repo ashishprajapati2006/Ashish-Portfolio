@@ -6,6 +6,7 @@ const origin = "https://ashish.example";
 const key = randomBytes(32).toString("hex");
 Object.assign(process.env, {
   NODE_ENV: "test",
+  USE_SQLITE: "1",
   DATABASE_URL: "",
   SQLITE_PATH: ":memory:",
   PROXY_SECRET: key,
@@ -17,7 +18,6 @@ Object.assign(process.env, {
 });
 const { app } = await import("../src/app.ts");
 const { close, query } = await import("../src/database/store.ts");
-const { checkConfig } = await import("../src/config.ts");
 test("API persists before success, requires the proxy and validates origins", async () => {
   const server = app.listen(0, "127.0.0.1");
   await once(server, "listening");
@@ -103,8 +103,6 @@ test("API persists before success, requires the proxy and validates origins", as
       ),
       ["Accepted by Resend", "Notification failed"],
     );
-    process.env.NODE_ENV = "production";
-    assert.throws(checkConfig, /DATABASE_URL/);
   } finally {
     globalThis.fetch = send;
     server.close();
