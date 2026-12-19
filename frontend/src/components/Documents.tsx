@@ -167,7 +167,7 @@ export function Resume({ p, mode }: { p: Site["profile"]; mode: string }) {
   return (
     <>
       <h1>
-        Résumés<span>.</span>
+        Resume<span>.</span>
       </h1>
       <div className="cards">
         {(mode === "AI" ? [1, 0] : [0, 1]).map((i) => {
@@ -181,7 +181,7 @@ export function Resume({ p, mode }: { p: Site["profile"]; mode: string }) {
                 onClick={() => set(url)}
               >
                 {url.startsWith("/resumes/") ? (
-                  <img src={url + ".jpg"} alt={title + " résumé"} />
+                  <img src={url + ".jpg"} alt={title + " resume"} />
                 ) : (
                   <Award />
                 )}
@@ -219,7 +219,7 @@ export function Resume({ p, mode }: { p: Site["profile"]; mode: string }) {
         })}
       </div>
       {file && (
-        <Viewer src={file} title="Résumé preview" close={() => set("")} />
+        <Viewer src={file} title="Resume preview" close={() => set("")} />
       )}
     </>
   );

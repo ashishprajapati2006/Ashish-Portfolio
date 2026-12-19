@@ -36,7 +36,7 @@ export default async function Page({ params }: Props) {
     "@type": "Person",
     name: p.name,
     email: p.email,
-    sameAs: [p.linkedin, p.github, p.portfolio].filter(Boolean),
+    sameAs: [p.linkedin, p.github].filter(Boolean),
   };
   const schema = {
     "@context": "https://schema.org",

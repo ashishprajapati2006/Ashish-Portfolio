@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, ReactNode } from "react";
-import { ArrowUpRight, Mail, X, Copy, Check, Globe } from "lucide-react";
+import { ArrowUpRight, Mail, X, Copy, Check } from "lucide-react";
 import { Site } from "../data/site";
 export function LogoMark() {
   return (
@@ -114,7 +114,6 @@ export function Social({ p }: { p: Site["profile"] }) {
           </svg>,
         ],
         ["mailto:" + p.email, "Email", <Mail key="m" />],
-        [p.portfolio, "Previous portfolio", <Globe key="w" />],
       ].map(([url, label, ic]) =>
         url ? (
           <a

@@ -236,7 +236,7 @@ export const initial = {
     email: "ashish2772006@gmail.com",
     linkedin: "https://linkedin.com/in/ashishprajapati27",
     github: git,
-    portfolio: "https://portfolio2-uc45.vercel.app/",
+    portfolio: "",
     photo: "/images/ashish.webp",
     availability: "Open to work",
     intro:
