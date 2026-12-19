@@ -1,0 +1,3 @@
+Portfolio interface audio
+
+All nine WAV files in public/sounds were synthesized for this project by scripts/sounds.mjs with the Web Audio API. They contain only generated sine tones with gain and pitch envelopes. No third-party recordings, samples or music are included. No third-party attribution is required. The effects can be used, modified and redistributed with this portfolio.

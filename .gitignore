@@ -1,0 +1,47 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.vercel/
+.local/
+uploads/
+private/
+*.sqlite*
+*.db
+*.db-*
+*.dump
+# Generated and temporary
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.cache/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.zip
+*.tgz
+*.tar
+Ashish-Portfolio.html
+test-results/
+playwright-report/
+blob-report/
+lighthouse-report.*
+# Editors and OS
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,5 @@
+.env*
+.local/
+test-results/
+*.zip
+Ashish-Portfolio.html

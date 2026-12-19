@@ -1,0 +1,679 @@
+/* Public portfolio interaction and depth styles */
+.site:not(.simple) :is(.btn, button, .inline, .resumeBtn, nav a) {
+  transition:
+    scale 0.36s cubic-bezier(0.2, 1.6, 0.42, 1),
+    translate 0.25s ease-out,
+    box-shadow 0.26s,
+    color 0.22s,
+    background-color 0.22s,
+    border-color 0.22s;
+}
+.site :is(button, .btn, .inline, .resumeBtn, nav a):not(:disabled):active {
+  scale: 0.97;
+}
+.site :is(.btn, .resumeBtn, .filters button, .icon):is(:hover, :focus-visible) {
+  box-shadow: 0 4px 22px color-mix(in srgb, var(--glow) 24%, transparent);
+}
+nav > a[aria-current] {
+  position: relative;
+}
+nav > a[aria-current]:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  width: 40%;
+  height: 2px;
+  border-radius: 6px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: nav-in 0.35s ease-out;
+}
+@keyframes nav-in {
+  from {
+    transform: scaleX(0.2);
+    opacity: 0;
+  }
+}
+.site .progress {
+  transition: transform 0.13s linear;
+  background: linear-gradient(90deg, var(--second), var(--accent), #70dfff);
+  box-shadow: 0 0 8px var(--glow);
+}
+.site .intro :is(.hello, h1, .role, p, .actions),
+.study .split > div,
+.inner > .split:first-child > div,
+.copy > h3 {
+  animation: arrive 0.44s ease-out backwards;
+}
+.site .intro h1,
+.study .split > div + div {
+  animation-delay: 55ms;
+}
+.site .intro .role {
+  animation-delay: 105ms;
+}
+.site .intro p {
+  animation-delay: 150ms;
+}
+.site .intro .actions {
+  animation-delay: 195ms;
+}
+.portrait {
+  filter: drop-shadow(0 12px 25px #08041b66);
+}
+.satellite > div,
+.universe .rings i {
+  translate: var(--parallax-x, 0px) var(--parallax-y, 0px);
+  transition: translate 0.42s ease-out;
+}
+.sat2 > div {
+  translate: calc(-1 * var(--parallax-x, 0px)) calc(-1 * var(--parallax-y, 0px));
+}
+[data-paused="true"] *,
+.site[data-hidden] *,
+.site .offscreen *,
+.site .offscreen {
+  animation-play-state: paused !important;
+}
+.site .popover.settings {
+  max-height: calc(100dvh - var(--head) - 22px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 12px;
+  box-shadow: 0 22px 65px #08061a55;
+  animation: arrive 0.24s ease-out;
+}
+.settings button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.settings > button svg:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.settings small {
+  margin: 7px 12px;
+}
+.audioSettings {
+  border-block: 1px solid var(--edge);
+  padding: 10px 12px;
+  margin: 8px 0 10px;
+}
+.audioSettings button,
+.audioSettings label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 6px 0;
+  font-size: 13px;
+}
+.audioSettings button {
+  font-size: 15px;
+  font-weight: 600;
+}
+.audioSettings button svg {
+  width: 20px;
+  height: 20px;
+  animation: speaker 0.35s ease;
+}
+@keyframes speaker {
+  40% {
+    transform: rotate(-10deg) scale(1.18);
+  }
+}
+.audioSettings input:not([hidden]) {
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.audioSettings input[type="range"] {
+  min-width: 0;
+  flex: 1;
+}
+.audioSettings input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+.site .settings .modes {
+  margin: auto;
+  max-width: 100%;
+}
+.site .settings .modes button {
+  padding: 9px 7px;
+  gap: 4px;
+  font-size: 11px;
+}
+.objectView > div {
+  cursor: grab;
+  outline-offset: -4px;
+}
+.objectView > div:active {
+  cursor: grabbing;
+}
+.objectView canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
+.objectView .fallback:only-child {
+  padding: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--edge);
+  background: var(--glass);
+  box-shadow: 0 0 45px #734cff30;
+}
+.identity {
+  width: min(370px, 86%);
+  margin: auto;
+  position: relative;
+  transform-style: preserve-3d;
+  border-radius: 32px;
+  isolation: isolate;
+  padding: 12px;
+  background: linear-gradient(145deg, var(--edge), var(--glass));
+  border: 1px solid var(--edge);
+  box-shadow:
+    0 10px 0 var(--glass),
+    0 24px 65px #502baa2b;
+}
+.identity:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--edge);
+  transform: translateZ(-24px) rotate(-6deg);
+  border-radius: inherit;
+  background: var(--glass);
+  z-index: -1;
+}
+.about .identity img {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 22px;
+  box-shadow: none;
+}
+.interest {
+  position: absolute;
+  bottom: 12%;
+  left: -9%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  font: 600 14px var(--display);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--glass);
+  box-shadow: 0 10px 32px #09042633;
+  backdrop-filter: blur(18px);
+  transform: translateZ(40px);
+  animation: lift 5s ease-in-out infinite;
+}
+.interest.ai {
+  top: -2%;
+  bottom: auto;
+  left: auto;
+  right: -9%;
+  animation-delay: -2s;
+}
+.interest svg {
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px #8a6afa88);
+  animation: dimension 5s ease-in-out infinite;
+}
+@keyframes dimension {
+  50% {
+    transform: perspective(80px) rotateY(32deg) rotateX(8deg);
+  }
+}
+@keyframes lift {
+  50% {
+    translate: 0 -6px;
+  }
+}
+.sphere {
+  isolation: isolate;
+  box-shadow:
+    inset 0 0 64px #605bfb19,
+    0 0 62px #605bfb10;
+}
+.sphere:before,
+.sphere:after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 20% 1%;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  transform: rotate(-33deg);
+}
+.sphere:after {
+  transform: rotate(54deg);
+}
+.sphere button {
+  display: grid;
+  place-items: center;
+  width: clamp(43px, 4.4vw, 66px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 25% 12%, #494775, #16172f 80%);
+  color: #c4e5ff;
+  box-shadow:
+    inset 1px 1px 1px #c1b9ff55,
+    0 4px 0 #34335e,
+    0 8px 20px #03001066;
+  animation: node-in 0.32s ease-out;
+}
+.sphere button img,
+.skillgrid button img {
+  filter: invert(1);
+}
+.sphere button img,
+.sphere button svg {
+  width: 74%;
+  height: auto;
+}
+.light .skillgrid button img {
+  filter: none;
+}
+.sphere button span {
+  position: absolute;
+  top: 112%;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 5px 12px #09042140;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 4px 7px;
+  font-size: 12px;
+  white-space: normal;
+  width: max-content;
+  max-width: 96px;
+  transition: opacity 0.24s;
+}
+.sphere button:is(:hover, :focus-visible, [aria-pressed="true"]) span {
+  opacity: 1;
+}
+.sphere button:is(:hover, :focus-visible) {
+  z-index: 550 !important;
+  box-shadow: 0 0 30px var(--accent);
+}
+@keyframes node-in {
+  from {
+    scale: 0.8;
+  }
+}
+.skillgrid button img,
+.skillgrid button svg {
+  width: 16px;
+  height: 16px;
+}
+.sphere + .panel h2,
+.skillgrid + .panel h2 {
+  overflow-wrap: anywhere;
+}
+.tilt:has(.cover),
+.certs .card,
+.resume,
+.academic,
+.experienceLine .panel {
+  position: relative;
+}
+.tilt:is(.card, .resume, .academic):after,
+.experienceLine .panel:after,
+.identity:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    350px circle at var(--light-x, 50%) var(--light-y, 35%),
+    #bbaaff1c,
+    transparent
+  );
+  transition: opacity 0.32s;
+}
+.tilt:hover:after,
+.experienceLine .tilt:hover .panel:after {
+  opacity: 1;
+}
+.projectDevice .cover {
+  margin: 18px auto 0;
+  width: calc(100% - 36px);
+  background: linear-gradient(150deg, #666684, #1d1d31 22%, #121329);
+  border: 1px solid #8783a3;
+  border-radius: 15px;
+  box-shadow:
+    0 4px 0 #37364f,
+    0 17px 26px #08051d44;
+  padding: 8px;
+  transform: perspective(850px) rotateX(3deg);
+  transition: transform 0.36s;
+}
+.projectDevice .cover img {
+  border-radius: 8px;
+  object-fit: contain;
+  background: #101020;
+}
+.projectDevice .cover:hover img {
+  scale: 1;
+}
+.projectDevice .cover:hover {
+  transform: perspective(850px) translateZ(10px);
+}
+.cover:after,
+.doc:after,
+.sheet:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    transparent 18%,
+    #ffffff29 39%,
+    transparent 54%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  transition: background-position 0.55s;
+}
+:is(.cover, .doc, .sheet):hover:after {
+  background-position: 0 0;
+}
+.projectDevice .cover img,
+.monitor img,
+.doc img,
+.sheet img {
+  animation: focus-image 0.5s ease-out;
+}
+@keyframes focus-image {
+  from {
+    opacity: 0.3;
+    filter: saturate(0.6);
+  }
+}
+.timeline.experienceLine,
+.academicLine {
+  position: relative;
+  border-color: var(--edge);
+}
+.experienceLine:after,
+.academicLine:after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  height: var(--line, 100%);
+  background: linear-gradient(#6addff, var(--accent));
+  box-shadow: 0 0 12px var(--accent);
+}
+.timeline > div:before {
+  z-index: 1;
+  border: 2px solid var(--card);
+  background: radial-gradient(circle at 30% 20%, white, var(--accent));
+  box-shadow:
+    0 0 0 5px var(--edge),
+    0 0 19px var(--accent);
+}
+.experienceLine .panel,
+.academicLine > div {
+  background: linear-gradient(130deg, #9673ff0b, transparent), var(--glass);
+  border: 1px solid var(--edge);
+  box-shadow:
+    0 6px 0 var(--edge),
+    0 14px 38px #08022312;
+  backdrop-filter: blur(16px);
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.experienceLine :is(.current, :focus-within, :hover) .panel {
+  border-color: var(--accent);
+  box-shadow:
+    0 5px 0 var(--edge),
+    0 14px 38px #8455ed20;
+}
+.academic {
+  box-shadow:
+    0 7px 0 var(--edge),
+    0 15px 0 var(--glass);
+  overflow-wrap: anywhere;
+}
+.split .academic h1 {
+  font-size: clamp(32px, 4.45vw, 72px);
+}
+.academicLine > div {
+  padding: clamp(18px, 3vw, 38px);
+  border-radius: 20px;
+}
+.doc,
+.sheet {
+  position: relative;
+}
+.doc {
+  border: 6px double #9895b685;
+  background: linear-gradient(135deg, #59557433, #8989bc0d);
+  box-shadow:
+    0 5px 0 var(--edge),
+    0 14px 30px #09032d33;
+  transform: perspective(720px) rotateX(4deg);
+  transition: transform 0.35s;
+}
+.doc:hover {
+  transform: perspective(720px) translateZ(8px);
+}
+.sheet img {
+  box-shadow:
+    1px 2px 0 #cecade,
+    3px 4px 0 white,
+    5px 6px 0 #afb2c3,
+    7px 8px 0 #eeecff,
+    0 14px 34px #633cef60;
+  animation: lift 6s ease-in-out infinite;
+}
+dialog:has(.viewer),
+.modal:has(.viewer) {
+  width: 100vw;
+  max-width: 100vw;
+  max-height: 100dvh;
+  height: 100dvh;
+  margin: 0;
+  border-radius: 0;
+}
+.modal:has(.viewer) {
+  padding: 14px;
+}
+.viewer {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.documentName {
+  font: 600 clamp(14px, 2vw, 20px) var(--display);
+  text-align: center;
+  margin: 5px 48px 9px;
+  overflow-wrap: anywhere;
+}
+.viewer .links {
+  margin: 0 40px 8px;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+}
+.viewer .links :is(button, a) {
+  min-width: 35px;
+  min-height: 35px;
+  display: inline-grid;
+  place-items: center;
+  grid-auto-flow: column;
+  padding: 6px;
+  border-radius: 11px;
+  background: var(--glass);
+  border: 1px solid var(--edge);
+}
+.viewer .links :is(button, a):hover {
+  border-color: var(--accent);
+}
+.viewer .paper {
+  flex: 1;
+  max-height: none;
+  width: 100%;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.paper > * {
+  height: auto;
+  display: block;
+}
+.modal:has(.viewer) .close {
+  top: 12px;
+  right: 12px;
+}
+.ask-face {
+  display: block;
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+  animation: chat-breathe 5s ease-in-out infinite;
+}
+.ask-launch .ask-face {
+  width: 100%;
+  height: 100%;
+}
+.ask-face i,
+.ask-face i:after {
+  position: absolute;
+  background: #764333;
+  border-radius: 50%;
+  width: 10%;
+  height: 4%;
+  top: 35%;
+  left: 34%;
+  animation: eyelid 6.1s infinite;
+  opacity: 0;
+}
+.ask-face i:after {
+  content: "";
+  left: 142%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  animation: none;
+}
+.ask-signal {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--card);
+  background: #50ecc1;
+  box-shadow: 0 0 9px #31e5ac88;
+  border-radius: 50%;
+  animation: chat-breathe 3s infinite;
+}
+.ask-signal.unread {
+  background: #ffb850;
+}
+.ask-panel {
+  animation: chat-in 0.29s cubic-bezier(0.2, 0.84, 0.28, 1.08);
+}
+@keyframes eyelid {
+  0%,
+  62%,
+  65%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+  63%,
+  64% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+@keyframes chat-breathe {
+  50% {
+    scale: 0.965;
+  }
+}
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: perspective(850px) translateY(12px) rotateX(9deg) scale(0.94);
+  }
+}
+@media (max-width: 760px) {
+  .site:has(.connectForm :is(input, textarea, select):focus)
+    :is(.ask-launch, .top) {
+    visibility: hidden;
+  }
+  .contact .thanks {
+    scroll-margin-bottom: 86px;
+  }
+  .site .popover.settings {
+    position: fixed;
+    right: 4vw;
+    top: calc(var(--head) - 4px);
+    width: min(320px, 92vw);
+  }
+  .site header.scrolled:has(.settings),
+  .site header:has(.settings) {
+    backdrop-filter: none;
+  }
+  .interest {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .identity {
+    width: min(325px, 84%);
+  }
+  .sphere button span {
+    max-width: 72px;
+    font-size: 11px;
+  }
+  .viewer .links {
+    margin: 0 0 8px;
+    padding-right: 34px;
+    gap: 5px;
+  }
+  .documentName {
+    margin: 4px 36px 8px 0;
+  }
+  .viewer:has(.documentName) .links {
+    padding-right: 0;
+  }
+  .projectDevice .cover {
+    width: calc(100% - 24px);
+    margin-top: 12px;
+    padding: 5px;
+  }
+}
+.simple *:before,
+.simple *:after {
+  animation: none !important;
+  transition: none !important;
+}
+html:has(.site.simple) {
+  scroll-behavior: auto;
+}
+@media print {
+  .identity .interest,
+  .audioSettings {
+    display: none;
+  }
+}

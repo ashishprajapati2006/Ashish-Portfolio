@@ -1,0 +1,231 @@
+.contact .connectForm {
+  display: block;
+}
+.connectForm fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px 15px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.connectForm fieldset label:nth-child(n + 5) {
+  grid-column: 1/-1;
+}
+.connectForm .links {
+  margin: 4px 0 0;
+  gap: 12px;
+}
+.connectForm .btn {
+  flex: 1;
+  white-space: nowrap;
+}
+.connectForm [role="alert"] {
+  color: #ffb8cb;
+  line-height: 1.55;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.light .connectForm [role="alert"] {
+  color: #9c1538;
+}
+.sending {
+  animation: posting 0.85s linear infinite;
+}
+@keyframes posting {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.contact .objectView {
+  transition: filter 0.55s;
+}
+.connected .objectView {
+  filter: drop-shadow(0 0 20px #37efbb4d);
+}
+.connected .objectView:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #3affb914, transparent 60%);
+  animation: arrive 0.5s;
+}
+.contact .thanks {
+  text-align: center;
+  outline: 0;
+  position: relative;
+  overflow: hidden;
+  color: var(--text);
+  margin: 0;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 58% 48% at 50% 18%, #30e5ad22, transparent),
+    radial-gradient(ellipse at 85% 96%, #8855fe25, transparent 60%),
+    var(--glass);
+  backdrop-filter: blur(22px);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow:
+    inset 0 1px 0 #ffffff20,
+    0 18px 66px #10053121;
+  animation: arrive 0.32s ease-out;
+}
+.thanks h2 {
+  font-size: clamp(26px, 2.65vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 0 auto 0.6em;
+  text-wrap: balance;
+}
+.thanks p {
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.thanks strong {
+  font: 600 17px var(--display);
+  color: var(--accent);
+}
+.thanks .links {
+  justify-content: center;
+  gap: 12px;
+  margin: 32px auto 8px;
+}
+.thanks .btn {
+  font-size: 14px;
+  padding: 0 16px;
+  min-height: 48px;
+}
+.thanksText {
+  animation: thank-reveal 0.48s 0.53s cubic-bezier(0.18, 0.8, 0.26, 1.2)
+    backwards;
+}
+.delivery {
+  height: 152px;
+  display: grid;
+  place-items: center;
+  perspective: 650px;
+}
+.delivery > * {
+  grid-area: 1/1;
+}
+.envelope {
+  width: 118px;
+  height: 78px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #433588, #935df0);
+  position: relative;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 5px #443197,
+    0 16px 45px #704cff6e;
+  opacity: 0;
+  animation: send-letter 0.84s ease-in-out both;
+}
+.envelope i,
+.envelope b,
+.envelope span {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+}
+.envelope i {
+  inset: 6px 10px;
+  background: linear-gradient(#fff, #d0ecff);
+  transform: translateZ(2px);
+  animation: insert 0.4s ease-out both;
+}
+.envelope b {
+  clip-path: polygon(0 0, 50% 61%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(115deg, #aa8cff, #6950e5 55%, #8ecaff);
+  transform: translateZ(4px);
+}
+.envelope span {
+  clip-path: polygon(0 0, 100% 0, 100% 10%, 50% 66%, 0 10%);
+  background: linear-gradient(140deg, #e4edff, #ab90ff 60%, #8157ef);
+  transform-origin: top;
+  animation: fold 0.4s 0.19s both;
+}
+.seal {
+  display: grid;
+  place-items: center;
+  width: 94px;
+  aspect-ratio: 1;
+  border: 1px solid #70f8ce;
+  border-radius: 50%;
+  color: #91ffe1;
+  background: linear-gradient(145deg, #154a51, #2f225e);
+  box-shadow:
+    0 0 35px #2afbc344,
+    0 8px 45px #8746fa4d,
+    inset 0 0 22px #5cfdc827;
+  animation:
+    thank-reveal 0.48s 0.59s cubic-bezier(0.15, 0.85, 0.33, 1.31) backwards,
+    seal-drift 5s 1.2s ease-in-out infinite;
+}
+.seal svg {
+  filter: drop-shadow(0 0 6px #2affbd);
+  stroke-dasharray: 32;
+  animation: check-stroke 0.37s 0.7s both;
+}
+@keyframes check-stroke {
+  from {
+    stroke-dashoffset: 32;
+  }
+}
+@keyframes seal-drift {
+  50% {
+    translate: 0 -5px;
+  }
+}
+@keyframes thank-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+}
+@keyframes fold {
+  from {
+    transform: translateZ(5px) rotateX(167deg);
+  }
+  to {
+    transform: translateZ(5px) rotateX(0);
+  }
+}
+@keyframes insert {
+  from {
+    transform: translate3d(0, -24px, 2px);
+  }
+}
+@keyframes send-letter {
+  0% {
+    opacity: 0;
+    transform: rotateY(-25deg) rotateX(15deg) translateY(16px) scale(0.8);
+  }
+  28%,
+  68% {
+    opacity: 1;
+    transform: rotateY(12deg) rotateX(-8deg) translateY(5px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.6);
+  }
+}
+@media (max-width: 1180px) {
+  .connectForm fieldset {
+    display: block;
+  }
+}
+@media (max-width: 760px) {
+  .connectForm :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  .thanks .btn {
+    width: 100%;
+  }
+  .delivery {
+    height: 132px;
+  }
+}

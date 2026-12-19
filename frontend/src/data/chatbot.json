@@ -1,0 +1,540 @@
+{
+  "welcome": "Hey! 👋 I'm Ashish's virtual assistant. Ask me anything about his skills, projects, experience, education or achievements!",
+  "fallback": "I'm still learning about Ashish! 😊 You can ask me about his skills, projects, education, internships or achievements. For anything else, feel free to contact him directly.",
+  "quickQuestions": ["Who is Ashish?", "What are his skills?", "Show me his projects.", "Tell me about his internships.", "What are his achievements?", "Why should I hire him?", "Download his resume.", "How can I contact him?"],
+  "entries": [
+    {
+      "id": "assistant",
+      "questions": ["Who are you?", "Who are you exactly?", "What is your name?", "Tum kaun ho?"],
+      "keywords": ["virtual assistant", "chatbot", "tum kaun", "aap kaun"],
+      "answer": "I'm Ashish's virtual assistant! I'm here to help you explore his professional background, technical skills, projects and achievements."
+    },
+    {
+      "id": "about",
+      "questions": ["Who is Ashish Prajapati?", "Who is Ashish?", "Ashish", "Tell me about Ashish", "Introduce yourself", "Ashish kaun hai?", "Ashish ke baare mein batao", "About me"],
+      "keywords": ["about ashish", "ashish kaun", "ashish kon", "introduction", "bio", "biography", "introduce ashish", "about him", "about yourself", "ashish ke bare", "ashish ke baare", "his background", "professional background", "about the person behind this portfolio", "ashish prajapati", "profile of ashish"],
+      "priority": -1,
+      "answer": "Ashish Prajapati is a B.Tech Information Technology student at Rajasthan Technical University, Kota, graduating in 2027. He is passionate about Data Analytics, Artificial Intelligence and Machine Learning.",
+      "section": "About"
+    },
+    {
+      "id": "work",
+      "questions": ["What does Ashish do?", "What does he do?", "What do you do?", "Ashish kya karta hai?", "What is Ashish doing?", "What does Ashish work on?", "What is his current role?"],
+      "keywords": ["kya karta", "kya karte", "type of work"],
+      "answer": "Ashish works on data analysis, interactive dashboards, machine learning models and AI-powered applications that solve real-world problems.",
+      "section": "About"
+    },
+    {
+      "id": "education",
+      "questions": ["Where does Ashish study?", "Where did he study?", "Ashish kaha padhta hai?", "Kaunse college mein hai?", "Uski padhai ke bare mein batao", "Where is he pursuing his B.Tech?", "Where is he enrolled?"],
+      "keywords": ["education", "college", "university", "rtu", "study", "studying", "degree", "btech", "b tech", "branch", "qualification", "academic background", "padhai", "padhta", "padhte", "kahan padhta", "kaha padhta", "edu", "academics", "educational background", "padhai kaha"],
+      "answer": "Ashish is pursuing a B.Tech in Information Technology at Rajasthan Technical University, Kota, Rajasthan (2023–2027).",
+      "section": "Education"
+    },
+    {
+      "id": "graduation",
+      "questions": ["When will Ashish graduate?", "When does he finish college?", "What year is he in?", "Graduation kab hogi?"],
+      "keywords": ["graduate", "graduation", "batch", "passing year", "pass out", "passout", "year of study", "kaunse year", "kis year", "kab complete"],
+      "priority": 2,
+      "answer": "He's a final-year B.Tech student, expected to graduate in 2027.",
+      "section": "Education"
+    },
+    {
+      "id": "cgpa",
+      "questions": ["What is his CGPA?", "CGPA kitna hai?"],
+      "keywords": ["cgpa", "gpa", "grade", "academic score", "marks"],
+      "priority": 2,
+      "answer": "His reported academic CGPA is 7.67 out of 10.",
+      "section": "Education"
+    },
+    {
+      "id": "goals",
+      "questions": ["What are his career goals?", "What are his plans for the future?", "Career goal kya hai?"],
+      "keywords": ["goals", "career", "aspirations", "ambition", "future plans", "aim", "lakshya", "kya banna"],
+      "answer": "He aims to build a career in Data Analytics and AI/ML, using data and intelligent systems to solve business and real-world challenges.",
+      "section": "About"
+    },
+    {
+      "id": "skills",
+      "questions": ["What are Ashish's technical skills?", "What are his skills?", "What are your skills?", "What are Ashish’s skills?", "Technical skills", "What technologies do you know?", "Your tech stack", "What can you do?", "Tumhe kya aata hai?", "Ashish ki skills kya hai?", "Apni skills batao", "skils", "skillset"],
+      "keywords": ["skills", "technologies", "tech stack", "skillset", "expertise", "aata hai", "ata hai", "hunar", "kya aata", "kya ata", "skill", "stack", "tech skills", "kya aati"],
+      "answer": "His technical skills include Python, SQL, Excel, Power BI, Machine Learning, Deep Learning, NLP, PostgreSQL, FastAPI and Streamlit.",
+      "section": "Skills"
+    },
+    {
+      "id": "languages",
+      "questions": ["What programming languages does he know?", "What languages can he code in?", "Kaunsi programming language aati hai?"],
+      "keywords": ["languages", "programming", "coding", "c++", "dsa", "java", "programming language"],
+      "answer": "He uses Python and SQL for analysis and machine learning, and C++ for data structures and algorithms. He also has experience with Java and TypeScript.",
+      "section": "Skills"
+    },
+    {
+      "id": "power-bi",
+      "questions": ["Does he know Power BI?", "Power BI aata hai?"],
+      "keywords": ["power bi", "powerbi", "dax", "dashboard", "power bi projects"],
+      "answer": "Yes! He has developed interactive dashboards for ride booking analysis, customer shopping behavior and Blinkit sales analysis.",
+      "section": "Skills",
+      "filter": "Power BI"
+    },
+    {
+      "id": "sql",
+      "questions": ["Does he know SQL?", "SQL aati hai?"],
+      "keywords": ["sql", "querying", "joins", "ctes", "subqueries", "window functions"],
+      "answer": "Ashish uses SQL for data cleaning, joins, aggregations, CTEs, subqueries and window functions. He used it to analyze ride cancellations and customer spending.",
+      "section": "Skills"
+    },
+    {
+      "id": "python",
+      "questions": ["Which Python libraries does he use?", "Does Ashish know Python?", "Python aati hai?"],
+      "keywords": ["python", "libraries", "pandas", "numpy", "matplotlib", "seaborn", "scikit learn"],
+      "answer": "He has experience with Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn and other machine learning and data processing libraries.",
+      "section": "Skills"
+    },
+    {
+      "id": "ml",
+      "questions": ["Does he have experience in Machine Learning?", "Does he know AI/ML?", "ML aata hai?"],
+      "keywords": ["machine learning", "artificial intelligence", "ml", "ai", "ai ml", "deep learning", "nlp", "computer vision", "tensorflow", "keras", "llms", "langchain"],
+      "answer": "Yes. He has worked on classification, prediction, natural language processing, computer vision and recommendation systems.",
+      "section": "Skills"
+    },
+    {
+      "id": "tools",
+      "questions": ["What tools does he use?", "Which tools and platforms does he know?"],
+      "keywords": ["tools", "vs code", "jupyter", "colab", "docker", "git", "streamlit", "fastapi", "flask", "platforms"],
+      "answer": "Ashish uses VS Code, Jupyter Notebook, Google Colab, Git, GitHub, Docker, Power BI, Excel and PostgreSQL. He has built apps with Streamlit, Flask and FastAPI.",
+      "section": "Skills"
+    },
+    {
+      "id": "projects",
+      "questions": ["What projects has Ashish developed?", "Show me his projects.", "Projects dikhao", "Usne kya banaya hai?", "Show me his work", "Project list", "What has he built?", "What has Ashish built?", "What did you build?", "Show me his portfolio projects"],
+      "keywords": ["projects", "project", "portfolio projects", "case studies", "live demo", "kya banaya", "kya banaye", "kaam dikhao", "project list", "projects dikhao", "portfolio work"],
+      "priority": 0,
+      "answer": "Here are Ashish’s projects. Select a title for the case study or use the links to explore the code and live demos.",
+      "section": "Projects",
+      "filter": "*"
+    },
+    {
+      "id": "ecopilot",
+      "questions": ["What is EcoPilot AI?"],
+      "keywords": ["ecopilot", "eco pilot", "carbon", "footprint", "utility bills", "sustainability", "emissions"],
+      "answer": "EcoPilot AI is an AI-powered carbon footprint tracking platform that helps users analyze electricity bills, monitor emissions and receive personalized sustainability recommendations.",
+      "section": "Projects",
+      "project": "ecopilot-ai"
+    },
+    {
+      "id": "ecopilot-stack",
+      "questions": ["Which technologies are used in EcoPilot AI?", "What is the tech stack of EcoPilot?", "What technologies does EcoPilot use?", "How was EcoPilot AI built?"],
+      "keywords": ["ecopilot stack", "ecopilot tech", "ecopilot technologies", "ecopilot ai stack", "ecopilot ai tech", "ecopilot ai technologies", "ecopilot built", "gemini", "bill ocr", "stack for ecopilot", "stack of ecopilot", "technologies in ecopilot", "tech used in ecopilot", "stack did he use for ecopilot"],
+      "answer": "EcoPilot AI uses Python, FastAPI, MongoDB, Next.js and TypeScript. Gemini 2.5 Flash powers chat, bill reading and room image analysis. The frontend runs on Vercel and the backend on Render.",
+      "section": "Projects",
+      "project": "ecopilot-ai"
+    },
+    {
+      "id": "ola",
+      "questions": ["Tell me about the OLA project."],
+      "keywords": ["ola", "ride booking", "bookings", "cancellations", "ride cancellation"],
+      "answer": "Ashish analyzed over 93,000 Ola bookings with SQL. His five-page Power BI dashboard covers booking trends, revenue, cancellations, vehicle performance and ratings. The cancellation rate was 28.08%, and 9.82% of bookings had no driver match.",
+      "section": "Projects",
+      "project": "ride-booking-analysis"
+    },
+    {
+      "id": "customer",
+      "questions": ["What is the Customer Behavior Analysis project?"],
+      "keywords": ["customer behavior", "customer behaviour", "customer shopping", "shopping", "customer segmentation", "shoppers", "customer analysis", "customer project"],
+      "answer": "Ashish analyzed 3,900 customer records using Python, PostgreSQL and Power BI. He grouped shoppers into 3,116 loyal, 701 returning and 83 new customers, then compared spending and subscriptions.",
+      "section": "Projects",
+      "project": "customer-behavior"
+    },
+    {
+      "id": "blinkit",
+      "questions": ["What is the Blinkit dashboard?"],
+      "keywords": ["blinkit", "grocery", "outlet", "sales dashboard"],
+      "answer": "Ashish used Excel, Power Query, DAX and Power BI to analyze 8,523 Blinkit items. Sales totaled $1.20 million, with average sales of $141 and an average rating of 3.9. Supermarket Type 1 led outlet formats at $787.55K.",
+      "section": "Projects",
+      "project": "blinkit-sales"
+    },
+    {
+      "id": "translator",
+      "questions": ["What is the Multilingual AI Translator?"],
+      "keywords": ["translator", "translation", "multilingual", "mbart", "seq2seq"],
+      "answer": "Ashish fine-tuned mBART for domain-specific translation and built an LSTM sequence-to-sequence fallback. The translator has Flask and Streamlit interfaces.",
+      "section": "Projects",
+      "project": "language-translator"
+    },
+    {
+      "id": "mask",
+      "questions": ["What is Face Mask Detection?"],
+      "keywords": ["face mask", "mask", "webcam", "opencv"],
+      "answer": "Ashish built a CNN with TensorFlow and Keras to detect face masks in portraits, group photos and live webcam input. It uses OpenCV and is available through Flask and Streamlit.",
+      "section": "Projects",
+      "project": "face-mask-recognition"
+    },
+    {
+      "id": "fire",
+      "questions": ["What is the Forest Fire Prediction project?"],
+      "keywords": ["forest fire", "fire weather", "fire prediction", "wildfire"],
+      "answer": "The project estimates the Fire Weather Index from environmental conditions such as temperature, humidity, wind and rainfall.",
+      "section": "Projects",
+      "project": "forest-fire-weather"
+    },
+    {
+      "id": "sentiment",
+      "questions": ["What is Movie Review Sentiment Analysis?"],
+      "keywords": ["movie reviews", "movie project", "sentiment", "movie analysis"],
+      "answer": "It is an NLP project that analyzes movie reviews and identifies the sentiment expressed in the text.",
+      "section": "Projects",
+      "project": "movie-sentiment"
+    },
+    {
+      "id": "disease",
+      "questions": ["What is Multiple Disease Prediction?"],
+      "keywords": ["disease", "diseases", "healthcare project", "svm project"],
+      "answer": "During his PharmSight internship, Ashish built a Streamlit prototype that uses a support vector machine to estimate disease risk from health inputs. It’s an educational demonstration only.",
+      "section": "Projects",
+      "project": "disease-prediction"
+    },
+    {
+      "id": "student",
+      "questions": ["What is Student Performance Prediction?"],
+      "keywords": ["student performance", "academic performance", "student prediction", "student project"],
+      "answer": "It is a machine learning project focused on predicting academic performance using factors such as attendance, study habits and academic records.",
+      "section": "Projects",
+      "project": "student-performance"
+    },
+    {
+      "id": "view-projects",
+      "questions": ["Where can I see his projects?"],
+      "keywords": ["where can i see his projects", "open projects", "explore projects"],
+      "answer": "You can explore his projects, technologies, screenshots and available source code through the Projects section.",
+      "section": "Projects",
+      "filter": "*"
+    },
+    {
+      "id": "internships",
+      "questions": ["Does Ashish have internship experience?", "Tell me about his internships.", "Internship kaha ki?", "Experience batao", "Where has he worked?"],
+      "keywords": ["internships", "intern", "interned", "experience", "work history", "work experience", "industrial training", "internship kaha", "internship kahan", "internship", "internship experience"],
+      "priority": 1,
+      "answer": "Ashish interned in machine learning at PharmSight Research and Analytics (remote) and cybersecurity research at MNIT Jaipur. Both internships ran from 16 June to 31 July 2025.",
+      "section": "Experience"
+    },
+    {
+      "id": "mnit",
+      "questions": ["Tell me about his MNIT Jaipur internship.", "What did he do at MNIT?"],
+      "keywords": ["mnit", "cybersecurity", "cyber security", "isea", "security research", "mnit jaipur"],
+      "priority": 4,
+      "answer": "Ashish worked as a cybersecurity research intern under the ISEA-III initiative at MNIT Jaipur, where he explored software vulnerabilities, security analysis and mitigation techniques.",
+      "section": "Experience"
+    },
+    {
+      "id": "pharmsight",
+      "questions": ["Tell me about his PharmSight internship.", "What models did Ashish compare at PharmSight?"],
+      "keywords": ["pharmsight", "pharm sight", "healthcare internship", "ml internship", "machine learning internship", "remote internship", "healthcare data", "random forest", "pharmsight internship"],
+      "priority": 4,
+      "answer": "At PharmSight Research and Analytics, Ashish explored healthcare data and engineered features with Pandas and NumPy. He compared SVM, KMeans and Random Forest, then deployed a disease prediction prototype using SVM and Streamlit.",
+      "section": "Experience"
+    },
+    {
+      "id": "practical",
+      "questions": ["What practical experience does he have?", "What practical work has he done?"],
+      "keywords": ["practical experience", "hands on", "real world experience"],
+      "priority": 2,
+      "answer": "His practical experience includes cleaning datasets, building dashboards, training machine learning models, developing AI applications and conducting cybersecurity research.",
+      "section": "Experience"
+    },
+    {
+      "id": "achievements",
+      "questions": ["What are Ashish's achievements?", "What are his achievements?", "Ashish ki achievements batao"],
+      "keywords": ["achievements", "awards", "accomplishments", "recognitions", "milestones", "kya jeeta", "achievement"],
+      "priority": 1,
+      "answer": "Ashish has been a national hackathon finalist six times. Highlights include the top five at ARJUNA 2.0 and the top 35 teams at National CyberShield 2025. He also participated in Rajasthan DigiFest × TiE, took ISRO’s geodata course and interned at MNIT Jaipur and PharmSight.",
+      "section": "Achievements"
+    },
+    {
+      "id": "hackathons",
+      "questions": ["Has Ashish participated in hackathons?", "How many hackathons has he been a finalist in?"],
+      "keywords": ["hackathon", "finalist", "techjam", "electrathon", "competitions", "hackathons"],
+      "answer": "He’s been a finalist in six national hackathons, including TechJam 2.0, ARJUNA 2.0, National CyberShield and Electrathon 8.0. He also participated in Rajasthan DigiFest × TiE Global Hackathon.",
+      "section": "Achievements"
+    },
+    {
+      "id": "isro",
+      "questions": ["What is his ISRO certification?"],
+      "keywords": ["isro", "iirs", "geodata", "remote sensing"],
+      "priority": 3,
+      "answer": "Ashish participated in AI/ML for Geodata Analysis, a 7½-hour online course offered by the Indian Institute of Remote Sensing, ISRO, from 19 to 23 August 2024.",
+      "section": "Certifications"
+    },
+    {
+      "id": "best-hackathon",
+      "questions": ["What is his biggest hackathon achievement?"],
+      "keywords": ["biggest hackathon", "best hackathon", "hackathon achievement", "best achievement", "biggest achievement", "hackathon rank"],
+      "answer": "Two of his notable achievements are becoming a Grand Finalist at ARJUNA 2.0, organized by NIT Agartala, and being recognized among the Top 35 teams at the National CyberShield Hackathon 2025.",
+      "section": "Achievements"
+    },
+    {
+      "id": "certificates",
+      "questions": ["Can I see his certificates?", "What certifications does he have?", "Certificates dikhao"],
+      "keywords": ["certificates", "certifications", "credentials", "courses", "certified", "certs", "training certificates", "certificate", "certification"],
+      "priority": 2,
+      "answer": "His credentials include a Udemy data science and AI bootcamp, ISRO’s geodata course, industrial training at MNIT Jaipur and PharmSight, and hackathon certificates. You can browse them in Certifications or Achievements.",
+      "section": "Certifications",
+      "action": "achievements"
+    },
+    {
+      "id": "hire",
+      "questions": ["Why should I hire Ashish?", "Why should I hire him?", "Why should we hire you?", "Ashish ko hire kyun kare?"],
+      "keywords": ["hire", "hiring", "why ashish", "why choose", "why recruit", "why select", "kyu hire", "kyun hire", "hire him", "hire ashish", "hire you"],
+      "priority": 2,
+      "answer": "Ashish combines practical data analytics and machine learning experience with strong curiosity and a willingness to learn. His projects demonstrate his ability to clean data, identify patterns, build dashboards and develop intelligent applications.",
+      "section": "Contact"
+    },
+    {
+      "id": "jobs",
+      "questions": ["Is Ashish looking for a job?", "Is Ashish available for hire?", "Is he currently looking for jobs?"],
+      "keywords": ["job", "open to work", "available", "availability", "opportunities", "full time", "looking for work", "naukri", "available for hire"],
+      "priority": 2,
+      "answer": "Yes! Ashish is interested in entry-level full-time opportunities in Data Analytics, Business Intelligence, Machine Learning and AI Engineering.",
+      "section": "Contact"
+    },
+    {
+      "id": "roles",
+      "questions": ["What roles is Ashish interested in?", "Which positions is he targeting?"],
+      "keywords": ["roles", "positions", "job profiles", "job roles", "career interests"],
+      "priority": 1,
+      "answer": "- Data Analyst\n- Business Intelligence Analyst\n- Reporting Analyst\n- Machine Learning Engineer\n- AI Engineer",
+      "section": "Resume",
+      "action": "resume"
+    },
+    {
+      "id": "strengths",
+      "questions": ["What are his strengths?", "What makes him stand out?"],
+      "keywords": ["strengths", "soft skills", "qualities", "strong points", "personal skills"],
+      "answer": "His key strengths are consistency, adaptability, analytical thinking, problem-solving, curiosity and the ability to learn new technologies."
+    },
+    {
+      "id": "fresher",
+      "questions": ["Is Ashish a fresher?", "Is he experienced or a fresher?"],
+      "keywords": ["fresher", "fresh graduate", "entry level"],
+      "answer": "Yes. He is a 2027 graduate candidate with practical internship, project and hackathon experience.",
+      "section": "Experience"
+    },
+    {
+      "id": "teamwork",
+      "questions": ["Does he have teamwork experience?", "Can he work in a team?"],
+      "keywords": ["teamwork", "team work", "team player", "collaborating", "incubation", "innovation cell"],
+      "priority": 2,
+      "answer": "Yes. His hackathon participation, internships and involvement in the Innovation and Incubation Cell at RTU have given him experience collaborating with others."
+    },
+    {
+      "id": "interview",
+      "questions": ["Can I schedule an interview with Ashish?", "How can I set up an interview?"],
+      "keywords": ["interview", "schedule a call", "meeting"],
+      "priority": 3,
+      "answer": "Of course! Please contact Ashish through his professional email or the portfolio contact form to discuss interview availability.",
+      "section": "Contact",
+      "action": "contact"
+    },
+    {
+      "id": "resume",
+      "questions": ["Can I download his resume?", "Download his resume.", "CV bhejo", "Resume dikhao", "Resume kaise download karu?", "Can I have the AI/ML engineer resume?"],
+      "keywords": ["resume", "cv", "curriculum vitae", "resumes", "biodata", "resume download"],
+      "priority": 6,
+      "answer": "Absolutely! Please select the resume that matches your requirements.",
+      "section": "Resume",
+      "action": "resume"
+    },
+    {
+      "id": "contact",
+      "questions": ["How can I contact Ashish?", "How can I contact him?", "How to reach Ashish?", "Ashish se kaise baat karu?", "Contact details do", "Email kya hai?"],
+      "keywords": ["contact", "email", "e mail", "mail", "reach him", "reach out", "connect", "socials", "social media", "get in touch", "sampark", "baat karni", "phone", "mobile number", "contact details", "email address", "reach ashish", "reach you", "contact karu", "baat karu"],
+      "priority": 3,
+      "answer": "You can email Ashish at {email}, connect on LinkedIn or use the portfolio contact form.",
+      "section": "Contact",
+      "action": "contact"
+    },
+    {
+      "id": "github",
+      "questions": ["What is his GitHub profile?", "GitHub link?"],
+      "keywords": ["github", "git hub", "repositories", "repos", "github profile"],
+      "priority": 2,
+      "answer": "You can explore Ashish's source code, repositories and technical projects on GitHub.",
+      "section": "Contact",
+      "action": "contact"
+    },
+    {
+      "id": "linkedin",
+      "questions": ["What is his LinkedIn profile?", "LinkedIn profile?"],
+      "keywords": ["linkedin", "linked in"],
+      "priority": 2,
+      "answer": "Connect with Ashish on LinkedIn to explore his professional journey, projects and achievements.",
+      "section": "Contact",
+      "action": "contact"
+    },
+    {
+      "id": "hello",
+      "questions": ["Hi", "Hello", "Hey", "Hi there", "Hey Ashish", "Hello there", "Namaste", "Namaskar", "Hii", "Hlo", "Good morning", "Good afternoon", "Good evening", "Hi Ashish", "Hello Ashish", "Hey there", "Hi bot"],
+      "keywords": ["namaste", "hello there"],
+      "answer": "Hey there! 👋 Welcome to Ashish's portfolio. What would you like to know about him?"
+    },
+    {
+      "id": "how",
+      "questions": ["How are you?", "Kaise ho?", "Kya haal hai?", "How are you doing?"],
+      "keywords": ["how are you", "kaise ho"],
+      "answer": "I'm doing great! 😊 Ready to help you discover more about Ashish."
+    },
+    {
+      "id": "real",
+      "questions": ["Are you a real person?", "Are you human?", "Are you real?", "Are you AI?"],
+      "keywords": ["real person", "a bot", "a human", "a robot"],
+      "answer": "I'm Ashish's virtual portfolio assistant, designed to answer questions about his professional journey."
+    },
+    {
+      "id": "creator",
+      "questions": ["Who created you?", "Who is your creator?"],
+      "keywords": ["created you", "made you", "built you", "developed you", "kisne banaya"],
+      "answer": "I was designed as part of Ashish's interactive portfolio to help visitors explore his work and professional background."
+    },
+    {
+      "id": "interesting",
+      "questions": ["Tell me something interesting about Ashish.", "Tell me a fun fact"],
+      "keywords": ["interesting", "fun fact", "unique fact"],
+      "answer": "Ashish enjoys working across Data Analytics, AI/ML and Cybersecurity. His projects range from analyzing thousands of ride bookings to developing an AI-powered carbon footprint platform."
+    },
+    {
+      "id": "thanks",
+      "questions": ["Thank you.", "Thank you so much", "Thx", "Thanks a lot"],
+      "keywords": ["thank you", "thanks", "dhanyavad", "shukriya"],
+      "answer": "You're welcome! 😊 Feel free to explore Ashish's projects or ask me anything else about him."
+    },
+    {
+      "id": "bye",
+      "questions": ["Bye.", "See you later", "Good night"],
+      "keywords": ["bye", "goodbye", "see you"],
+      "answer": "Goodbye! 👋 Thanks for visiting Ashish's portfolio. Have a wonderful day!"
+    },
+    {
+      "id": "excel",
+      "questions": ["How does he use Excel?"],
+      "keywords": ["excel", "vlookup", "pivot tables", "power query"],
+      "answer": "Ashish uses pivot tables, VLOOKUP, charts and conditional formatting in Excel. On the Blinkit project, he cleaned sales records in Power Query before building the Power BI report.",
+      "section": "Skills",
+      "filter": "Excel"
+    },
+    {
+      "id": "databases",
+      "questions": ["Which databases does Ashish know?"],
+      "keywords": ["database", "postgres", "postgresql", "mysql", "mongodb"],
+      "answer": "He uses MySQL and PostgreSQL for relational data and MongoDB for EcoPilot AI. His customer shopping analysis uses PostgreSQL joins, common table expressions and aggregations.",
+      "section": "Skills"
+    },
+    {
+      "id": "location",
+      "questions": ["Where is Ashish based?", "Where does he live?", "Ashish kahan rehta hai?"],
+      "keywords": ["location", "based in", "rehta", "rahte", "where is ashish from", "where is he from", "city", "where does ashish live", "where is he based", "kaha rehta"],
+      "answer": "Ashish lists Kota, Rajasthan, India as his location.",
+      "section": "Contact"
+    },
+    {
+      "id": "udemy",
+      "questions": ["Which Udemy course did he complete?"],
+      "keywords": ["udemy", "bootcamp"],
+      "priority": 3,
+      "answer": "His Udemy certificate covers the Complete Data Science, Machine Learning, Deep Learning & NLP Bootcamp.",
+      "section": "Certifications"
+    },
+    {
+      "id": "arjuna",
+      "questions": ["Which team represented RTU at ARJUNA?"],
+      "keywords": ["arjuna", "trackers", "agartala"],
+      "priority": 3,
+      "answer": "Ashish represented RTU Kota with The Trackers at ARJUNA 2.0, organized by NIT Agartala. His team reached the grand final and placed in the top five.",
+      "section": "Achievements"
+    },
+    {
+      "id": "cybershield",
+      "questions": ["How did he do at National CyberShield?"],
+      "keywords": ["cybershield", "cyber shield", "madhya pradesh police"],
+      "priority": 3,
+      "answer": "His team placed among the top 35 in the National CyberShield Hackathon organized by Madhya Pradesh Police in 2025.",
+      "section": "Achievements"
+    },
+    {
+      "id": "digifest",
+      "questions": ["When was Rajasthan DigiFest?"],
+      "keywords": ["digifest", "digi fest", "tie global"],
+      "priority": 3,
+      "answer": "Ashish participated in the Rajasthan DigiFest × TiE Global Hackathon in Jaipur on 13–14 December 2025.",
+      "section": "Certifications"
+    },
+    {
+      "id": "playground",
+      "questions": ["What can I try in the playground?"],
+      "keywords": ["playground", "k means", "kmeans", "clustering"],
+      "answer": "Try K-means clustering on 150 illustrative points. You can rotate the 3D view, choose two to five clusters and step through the iterations to see how the centers and groups change.",
+      "section": "Playground"
+    },
+    {
+      "id": "analytics-projects",
+      "questions": ["Show me his data analytics projects", "What dashboards has he made?"],
+      "keywords": ["data analyst projects", "data projects", "data analysis projects", "analytics projects", "data analytics", "dashboards", "business intelligence projects", "bi projects"],
+      "priority": 2,
+      "answer": "His Power BI dashboards explore Ola ride bookings, customer shopping behavior and Blinkit grocery sales.",
+      "section": "Projects",
+      "filter": "Data Analytics"
+    },
+    {
+      "id": "ai-projects",
+      "questions": ["Show me his AI and ML projects", "AI projects dikhao"],
+      "keywords": ["ai projects", "ml projects", "ai ml projects", "machine learning projects", "artificial intelligence projects", "projects in machine learning", "projects using machine learning", "projects in ai", "projects in ml", "projects in ai ml"],
+      "priority": 2,
+      "answer": "These projects cover AI applications, computer vision, language processing and prediction.",
+      "section": "Projects",
+      "filter": "AI/ML"
+    },
+    {
+      "id": "nlp-projects",
+      "questions": ["Which NLP projects has he built?"],
+      "keywords": ["nlp projects", "language processing projects"],
+      "priority": 2,
+      "answer": "He’s worked on translating text and classifying sentiment in movie reviews.",
+      "section": "Projects",
+      "filter": "NLP"
+    },
+    {
+      "id": "python-projects",
+      "questions": ["Show me projects using Python"],
+      "keywords": ["python projects", "projects using python", "projects in python", "project uses python", "python based projects"],
+      "priority": 2,
+      "answer": "These portfolio projects list Python in their technology stack.",
+      "section": "Projects",
+      "filter": "Python"
+    },
+    {
+      "id": "sql-projects",
+      "questions": ["What has he built with SQL?"],
+      "keywords": ["sql projects", "projects using sql", "projects in sql", "project uses sql", "sql project", "sql based projects"],
+      "priority": 2,
+      "answer": "He used SQL to analyze Ola rides and customer buying patterns.",
+      "section": "Projects",
+      "filter": "SQL"
+    },
+    {
+      "id": "repositories",
+      "questions": ["Which projects have GitHub links?", "Show his GitHub projects", "GitHub pe projects dikhao"],
+      "keywords": ["github projects", "projects on github", "projects on his github", "projects are on github", "projects github", "projects ke github", "source code", "github pe projects", "github links for his projects"],
+      "priority": 2,
+      "answer": "These projects have public GitHub links in Ashish’s portfolio.",
+      "section": "Projects",
+      "filter": "repo"
+    },
+    {
+      "id": "demo",
+      "questions": ["Which projects have live demos?"],
+      "keywords": ["live demos", "demos", "live projects", "deployed projects"],
+      "priority": 2,
+      "answer": "These projects have live demo links in the portfolio.",
+      "section": "Projects",
+      "filter": "demo"
+    }
+  ]
+}
