@@ -31,7 +31,7 @@ If you already have a domain, use its HTTPS origin. Otherwise, import the reposi
 
 ## 4 · Deploy the backend
 
-1. In Render, create a Blueprint from the repository and select [render.yaml](../render.yaml). Review the chosen service plan before creating resources. The service root is `backend`, the runtime is Node, the build command is `npm ci --include=dev && npm run build`, the start command is `npm start` and the health path is `/api/health`. See the [Blueprint reference](https://render.com/docs/blueprint-spec).
+1. In Render, create a Blueprint from the repository and select [render.yaml](../render.yaml). Review the chosen service plan before creating resources. The service root is `backend`, the runtime is Node, the build command is `npm ci --omit=dev && npm run build`, the start command is `npm start` and the health path is `/api/health`. See the [Blueprint reference](https://render.com/docs/blueprint-spec).
 2. Supply `PROXY_SECRET` and `FRONTEND_URL`. Set the latter to the exact public site origin from step 3. The Blueprint sets production mode. The service binds to 0.0.0.0 on the [Render-provided port](https://render.com/docs/web-services).
 3. Add `ALLOWED_ORIGINS` for additional approved HTTPS origins, separated by commas, without paths or wildcards. Use the exact branch or deployment address for authorized previews.
 4. For contact delivery, set `RESEND_API_KEY`, `RECEIVER_EMAIL` and `CONTACT_FROM` with a verified sender. Confirm the recipient before enabling mail. The old CONTACT_TO recipient remains supported. The editor, uploads and inbox are disabled in email-only mode.

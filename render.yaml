@@ -3,7 +3,7 @@ services:
     name: ashish-portfolio-api
     runtime: node
     rootDir: backend
-    buildCommand: npm ci --include=dev && npm run build
+    buildCommand: npm ci --omit=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
