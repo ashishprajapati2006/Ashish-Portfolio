@@ -1,6 +1,7 @@
 import "./style.css";
 import "../components/contact/Contact.css";
 import "./enhancements.css";
+import "../components/textMotion.css";
 import "../components/cursor/cursor.css";
 import "../components/welcome/welcome.css";
 import type { Metadata } from "next";

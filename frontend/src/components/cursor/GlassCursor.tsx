@@ -1,3 +1,4 @@
+import { createTrail } from "./trail";
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, Download, Hand, Grab, ZoomIn } from "lucide-react";
 
@@ -20,71 +21,37 @@ function mode(el: Element, held: boolean) {
   if (el.closest("button, a, summary, [role=button]")) return "button";
   if (el.closest(".objectView [role=img],.sphere"))
     return held ? "grabbing" : "drag";
-  if (el.closest("p, h1, h2, h3, li, code, pre, label, blockquote, address"))
-    return "native";
   return "normal";
 }
 
-export default function GlassCursor({ enabled }: { enabled: boolean }) {
+export default function GlassCursor({
+  enabled,
+  simple,
+}: {
+  enabled: boolean;
+  simple: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const layer = ref.current;
     if (!layer || !enabled) return;
-    const orb = layer.querySelector<HTMLElement>(".glassOrb")!;
+    let trail: ReturnType<typeof createTrail>;
     const dot = layer.querySelector<HTMLElement>(".pointerCore")!;
     const pointer = matchMedia(
       "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
     const root = document.documentElement;
-    let x = 0,
-      y = 0,
-      tx = 0,
-      ty = 0,
-      vx = 0,
-      vy = 0,
-      frame = 0,
-      last = 0,
-      visible = false,
+    let visible = false,
       held = false;
     function hide() {
+      held = false;
+      if (!visible) return;
       root.classList.remove("glassActive");
-      visible = held = false;
-      cancelAnimationFrame(frame);
-      frame = 0;
+      visible = false;
+      trail?.reset();
       layer!.removeAttribute("data-pressed");
     }
-    function render(now: number) {
-      frame = 0;
-      const dt = Math.min(2, Math.max(0.25, (now - last) / 16.67));
-      last = now;
-      // A damped spring follows the exact tip. Cap the separation after rapid moves.
-      vx = (vx + (tx - x) * 0.48 * dt) * Math.pow(0.38, dt);
-      vy = (vy + (ty - y) * 0.48 * dt) * Math.pow(0.38, dt);
-      x += vx * dt;
-      y += vy * dt;
-      const len = Math.hypot(x - tx, y - ty);
-      if (len > 7) {
-        x = tx + ((x - tx) * 7) / len;
-        y = ty + ((y - ty) * 7) / len;
-      }
-      const rest = len + Math.abs(vx) + Math.abs(vy) < 0.12;
-      if (rest) {
-        x = tx;
-        y = ty;
-        vx = vy = 0;
-      }
-      orb.style.transform =
-        "translate3d(" +
-        x +
-        "px," +
-        y +
-        "px,0) perspective(160px) rotateY(" +
-        (tx - x) * 3 +
-        "deg) rotateX(" +
-        (y - ty) * 3 +
-        "deg)";
-      if (!rest) frame = requestAnimationFrame(render);
-    }
+
     function track(event: PointerEvent) {
       const target = event.target;
       if (
@@ -97,24 +64,20 @@ export default function GlassCursor({ enabled }: { enabled: boolean }) {
         return hide();
       const kind = mode(target, held);
       if (kind === "native" || (event.buttons && !held)) return hide();
-      tx = event.clientX;
-      ty = event.clientY;
+      const { clientX: x, clientY: y } = event;
       if (!visible) {
+        trail ??= createTrail(layer!.querySelector("canvas")!, simple);
         visible = true;
-        x = tx;
-        y = ty;
-        vx = vy = 0;
-        last = performance.now();
         root.classList.add("glassActive");
       }
       if (layer!.dataset.mode !== kind) layer!.dataset.mode = kind;
-      dot.style.transform = "translate3d(" + tx + "px," + ty + "px,0)";
-      if (!frame) frame = requestAnimationFrame(render);
+      dot.style.transform = `translate3d(${x}px,${y}px,0)`;
+      trail?.move(x, y);
     }
     function down(e: PointerEvent) {
       if (e.button !== 0 || !(e.target instanceof Element)) return;
       const state = mode(e.target, false);
-      if (state === "normal" || state === "native") return;
+      if (state === "normal" || state === "native") return hide();
       held = true;
       track(e);
       if (visible) layer!.setAttribute("data-pressed", "");
@@ -134,6 +97,7 @@ export default function GlassCursor({ enabled }: { enabled: boolean }) {
     window.addEventListener("blur", hide, options);
     window.addEventListener("keydown", hide, options);
     window.addEventListener("scroll", hide, options);
+    window.addEventListener("resize", hide, options);
     document.documentElement.addEventListener("pointerleave", hide, options);
     document.addEventListener("visibilitychange", hide, options);
     pointer.addEventListener("change", hide, options);
@@ -141,10 +105,11 @@ export default function GlassCursor({ enabled }: { enabled: boolean }) {
       controller.abort();
       hide();
     };
-  }, [enabled]);
+  }, [enabled, simple]);
   return (
     <div ref={ref} aria-hidden className="glassPointer">
-      <div className="glassOrb">
+      <canvas className="pointerTrail" />
+      <div className="pointerCore">
         <div className="lens">
           <i />
           <strong data-for="view">VIEW</strong>
@@ -161,7 +126,6 @@ export default function GlassCursor({ enabled }: { enabled: boolean }) {
           <Grab data-for="grabbing" />
         </div>
       </div>
-      <b className="pointerCore" />
     </div>
   );
 }

@@ -83,6 +83,19 @@ try {
   await p.mouse.down();
   assert.equal(await p.locator("[data-pressed]").count(), 0);
   await p.mouse.up();
+  const trail = p.locator(".pointerTrail");
+  const hasInk = (canvas) => {
+    const scale = canvas.width / innerWidth;
+    const pixels = canvas
+      .getContext("2d")
+      .getImageData(0, 265 * scale, 32 * scale, 90 * scale);
+    return pixels.data.some((value, i) => i % 4 === 3 && value > 0);
+  };
+  await p.mouse.move(8, 375);
+  await p.evaluate(() => new Promise(requestAnimationFrame));
+  assert.equal(await trail.evaluate(hasInk), true);
+  await p.waitForTimeout(1650);
+  assert.equal(await trail.evaluate(hasInk), false);
   await hover(".hero .actions .primary", "button");
   await p.mouse.down();
   await p.locator(".glassPointer[data-pressed]").waitFor({ state: "attached" });

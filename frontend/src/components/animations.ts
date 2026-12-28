@@ -1,7 +1,9 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { attachTextMotion } from "./textMotion";
 export function attach(el: HTMLElement) {
   gsap.registerPlugin(ScrollTrigger);
+  const detachTextMotion = attachTextMotion(el);
   const buttons = Array.from(el.querySelectorAll<HTMLElement>(".btn"));
   function magnet(e: PointerEvent) {
     if (e.pointerType !== "mouse") return;
@@ -79,6 +81,7 @@ export function attach(el: HTMLElement) {
     });
   }, el);
   return () => {
+    detachTextMotion();
     context.revert();
     buttons.forEach((b) => {
       b.style.translate = "";

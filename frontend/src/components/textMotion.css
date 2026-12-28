@@ -1,0 +1,71 @@
+/* Keep the original text in flow for selection and hit testing. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .site:not(.simple) .intro :is(h1, .hello, .status, .role > span, p) {
+    pointer-events: auto;
+  }
+}
+:where(.site *:has(> .liftLetters)) {
+  position: relative;
+}
+.site :has(> .liftLetters) {
+  -webkit-text-fill-color: transparent;
+}
+.site :not(h1, h2):has(> .liftLetters) > * {
+  -webkit-text-fill-color: currentColor;
+}
+.site .intro h1:has(> .liftLetters) > span {
+  background: none;
+}
+.launchText b:has(> .liftLetters) {
+  background: none;
+  color: #dcd6ff;
+}
+.site .liftLetters {
+  color: inherit;
+  position: absolute;
+  inset: 0;
+  text-align: left;
+  pointer-events: none;
+  user-select: none;
+  -webkit-text-fill-color: currentColor;
+}
+.liftLetters text-glyph {
+  position: absolute;
+  margin-top: -0.5em;
+  white-space: pre;
+  line-height: 1;
+  transform-origin: 50% 65%;
+  transition:
+    transform 0.42s cubic-bezier(0.2, 1.45, 0.35, 1),
+    text-shadow 0.32s ease;
+}
+.liftLetters text-glyph::before {
+  content: attr(data-letter);
+}
+.liftLetters .surname {
+  color: color-mix(in srgb, #d2c6ff, var(--second) var(--tint));
+}
+.light .liftLetters .surname {
+  color: color-mix(in srgb, #8f59e8, var(--second) var(--tint));
+}
+.liftLetters.compact {
+  --depth: 0.38em;
+  --rise: -0.085em;
+}
+.liftLetters:not(.settling) .raised {
+  transform: perspective(7em)
+    translate3d(
+      var(--spread),
+      calc(var(--rise, -0.105em) * var(--lift)),
+      calc(var(--depth, 0.54em) * var(--lift))
+    )
+    rotateX(var(--lean)) rotateY(calc(var(--turn) * 1deg));
+  text-shadow:
+    0 calc(0.015em * var(--lift)) 0 var(--accent),
+    0 calc(0.035em * var(--lift)) 0 var(--second),
+    0 calc(0.055em * var(--lift)) 0 var(--glow),
+    0 calc(0.1em * var(--lift)) 0.12em
+      color-mix(in srgb, var(--glow) calc(58% * var(--lift)), transparent);
+  transition-duration: 0.15s;
+  transition-timing-function: ease-out;
+}

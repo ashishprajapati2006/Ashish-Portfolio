@@ -264,7 +264,10 @@ export default function Portfolio({
       </a>
       <Space quality={quality} />
       <Welcome home={home} replay={replay} />
-      <GlassCursor enabled={!native && selected !== "Reduced Motion"} />
+      <GlassCursor
+        enabled={!native && selected !== "Reduced Motion"}
+        simple={selected === "Battery Saver"}
+      />
 
       <div className="progress" />
       <header className={scroll ? "scrolled" : ""}>
